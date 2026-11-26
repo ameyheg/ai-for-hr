@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for HR Course</title>
+<meta name="description" content="A free video course for HR teams in India: 15 short lessons on using AI at work, quickly and safely.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical, a trainer talking to HR colleagues in India.
+   IDEA: the page is the course's season guide, in the videos' own look: cream ground, soft colour blobs, navy screens, lesson tags.
+   PICTURE: a real frame of Sneha and Amey at her desk, framed as a player that starts Lesson 1; real stills on every lesson.
+   COLOUR and TYPE: the course's cream, navy and saffron, each lesson in its own tag colour; Poppins, as in the videos.
+   LAYOUT: title over a player and a start card; the lesson format as a numbered strip; lessons in four groups; cast; prompts band. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFF7EC,#121929);--ink:light-dark(#1F2A44,#FFF7EC);--mute:light-dark(#596280,#B7BFD6);
+  --card:light-dark(#FFFFFF,#1C2640);--line:light-dark(#EDE1CD,#2D3A5C);--blob:light-dark(#FFE3B3,#26304D);
+  --saff:#F4A024;--btn:light-dark(#1F2A44,#F4A024);--btnInk:light-dark(#FFF7EC,#1F2A44);--link:light-dark(#9A5A00,#FFC266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--saff);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,30px);font-weight:700}
+h3{font-size:18px;font-weight:700;line-height:1.3}
+p{margin:0}
+
+/* header */
+.top{position:relative;z-index:3;border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:64px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--saff);display:grid;place-items:center;font-style:normal;color:#1F2A44;font-weight:800;font-size:14px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+@media(min-width:900px){.top{position:sticky;top:0}}
+
+/* hero */
+.hero{position:relative;padding:clamp(32px,5vw,64px) 0 clamp(36px,5vw,72px);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:var(--blob);z-index:-1}
+.hero:before{width:620px;height:620px;right:-180px;top:-220px}
+.hero:after{width:420px;height:420px;left:-200px;bottom:-240px}
+.kicker{font-weight:600;color:var(--mute);margin-bottom:12px}
+.lede{font-size:18px;max-width:58ch;margin-top:16px;color:var(--mute)}
+.hgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px;margin-top:32px;align-items:center}
+.player{position:relative;display:block;border:12px solid #1F2A44;border-radius:22px;overflow:hidden;background:#1F2A44;box-shadow:0 22px 50px -28px rgba(31,42,68,.6)}
+.player img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.player .pb{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:var(--saff);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.player .pb:after{content:"";border-left:26px solid #1F2A44;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.player[href]:hover .pb{transform:scale(1.07)}
+.player .cap{position:absolute;left:14px;bottom:14px;background:rgba(31,42,68,.88);color:#FFF7EC;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.start{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.facts div{border-left:3px solid var(--saff);padding-left:10px}
+.facts dt{font-size:28px;font-weight:800;line-height:1}
+.facts dd{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.tools{font-size:14px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none;background:var(--btn);color:var(--btnInk);text-align:center}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.off,.watch.off{opacity:.55;cursor:default}
+.start .small{font-size:14px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.player{border-width:8px}}
+
+/* format strip */
+.how{background:var(--card);border-block:1px solid var(--line);padding:clamp(32px,4vw,56px) 0}
+.how h2{margin-bottom:6px}.how .sub{color:var(--mute);margin-bottom:24px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:46px}
+.steps li:before{content:counter(s);position:absolute;top:0;left:0;width:34px;height:34px;border-radius:50%;background:var(--saff);color:#1F2A44;display:grid;place-items:center;font-weight:800}
+.steps li:not(:last-child):after{content:"";position:absolute;top:16px;left:42px;right:-10px;height:2px;background:var(--line)}
+.steps b{display:block;font-size:16px;line-height:1.3}
+.steps span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:1060px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.steps li:after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr;gap:16px}.steps li{padding:4px 0 0 48px;min-height:36px}}
+
+/* lessons */
+.lessons{padding:clamp(36px,5vw,72px) 0 24px}
+.group{margin-bottom:clamp(36px,5vw,60px)}
+.ghead{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.ghead p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:80px}
+.thumb{position:relative;display:block;border-bottom:4px solid var(--c)}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(31,42,68,.9);color:#FFF7EC;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.lesson h3{padding:16px 18px 0}
+.lesson p{padding:8px 18px 0;font-size:15px;color:var(--mute)}
+.acts{margin-top:auto;padding:16px 18px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.watch{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--btn);color:var(--btnInk);font-weight:700;font-size:15px;text-decoration:none}
+.pr{font-size:15px;font-weight:600;padding:10px 0}
+
+/* cast */
+.cast{padding:clamp(32px,4vw,56px) 0}
+.cast h2{margin-bottom:6px}.cast .sub{color:var(--mute);margin-bottom:24px}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.people img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 2px var(--line);margin-bottom:12px}
+.people b{display:block}
+.people span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.people img{width:96px;height:96px}}
+
+/* prompts band + footer */
+.band{background:#1F2A44;color:#FFF7EC;padding:clamp(32px,4vw,56px) 0}
+.band .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.band p{color:#C9D0E4;margin-top:8px;max-width:60ch}
+.band .btn{background:var(--saff);color:#1F2A44;min-width:260px}
+footer{padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer p+p{margin-top:6px}
+/* playing in the big picture */
+.stage{scroll-margin-top:12px}
+.player.live{aspect-ratio:16/9}
+.player.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player.live .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#FFF7EC;padding:24px}
+.player.live .msg a{color:#FFC266;font-weight:700}
+.now{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.now[hidden],.start[hidden]{display:none}
+.now .of{font-size:14px;font-weight:600;color:var(--mute)}
+.now h2{font-size:22px;line-height:1.25}
+.navs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.navs button,.fs{min-height:48px;border-radius:12px;font:700 15px Poppins,system-ui,sans-serif;cursor:pointer;padding:8px 12px}
+.navs button{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.navs button.nx{background:var(--btn);color:var(--btnInk);border-color:transparent}
+.navs button:disabled{opacity:.4;cursor:default}
+.fs{border:0;background:var(--saff);color:#1F2A44;display:flex;gap:10px;align-items:center;justify-content:center}
+.fs svg{width:20px;height:20px}
+.now .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+.now .links a{font-weight:600;font-size:15px;padding:8px 0}
+.lesson.playing{outline:3px solid var(--saff);outline-offset:2px}
+.lesson.playing .thumb:after{content:"Now playing";position:absolute;left:10px;top:10px;background:var(--saff);color:#1F2A44;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><i>AI</i>Mentor Moments with Amey</a>
+  <nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#how">How it works</a><a href="#cast">Who you'll meet</a><a href="https://ameyheg.github.io/AIforHRSPrompts/">Prompts website</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <p class="kicker">A free video course for HR teams in India</p>
+  <h1>AI for HR Professionals: Work Faster, Stay Safe</h1>
+  <p class="lede">Fifteen short lessons on using AI at work, quickly and safely. Each one follows a real HR problem at a pharma plant in Goa, and ends with one thing to try that week.</p>
+  <div class="hgrid">
+    <div class="stage" id="stage"><a class="player" data-video="1" aria-label="Play Lesson 1"><img src="img/hero.jpg" width="1280" height="720" alt="Cartoon of Sneha and Amey at her desk in the HR office"><span class="pb" aria-hidden="true"></span><span class="cap">Lesson 1: Why AI makes things up</span></a></div>
+    <div class="start" id="start-card">
+      <dl class="facts"><div><dt>15</dt><dd>short lessons</dd></div><div><dt>64</dt><dd>minutes in all</dd></div><div><dt>Free</dt><dd>on YouTube</dd></div></dl>
+      <p class="tools">You'll use ChatGPT, Claude and NotebookLM. No coding needed.</p>
+      <a class="btn" data-video="1">Start with Lesson 1</a>
+      <a class="btn alt" data-playlist>Watch the whole playlist</a>
+      <p class="small">Every prompt and practice file is free on the <a href="https://ameyheg.github.io/AIforHRSPrompts/">prompts website</a>.</p>
+    </div>
+    <div class="now" id="now" hidden>
+      <p class="of" id="now-of">Now playing: Lesson 1 of 15</p>
+      <h2 id="now-title">Lesson</h2>
+      <button class="fs" type="button" id="now-fs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
+      <div class="navs"><button type="button" id="now-prev">Previous</button><button type="button" class="nx" id="now-next">Next lesson</button></div>
+      <p class="links"><a id="now-prompts" href="https://ameyheg.github.io/AIforHRSPrompts/">Prompts for this lesson</a><a id="now-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><a href="#lessons">All lessons</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2>How every lesson works</h2>
+  <p class="sub">Each lesson is about four minutes and follows the same seven steps.</p>
+  <ol class="steps"><li><b>A real HR problem</b><span>Sneha, Kunal or Ravi hit something you&#x27;ll recognise.</span></li><li><b>Mentor Moment</b><span>Amey asks a question. Pause and answer it for yourself.</span></li><li><b>The technique</b><span>One way to use AI for the task, shown step by step.</span></li><li><b>The second try</b><span>The same task again, done well.</span></li><li><b>Two common mistakes</b><span>What trips people up, and how to avoid it.</span></li><li><b>Recap</b><span>The four points to remember.</span></li><li><b>Try this week</b><span>One small practice, with free prompts on the website.</span></li></ol>
+</div></section>
+
+<div class="lessons" id="lessons"><div class="wrap">
+<section class="group" id="start" aria-labelledby="h-start"><div class="ghead"><h2 id="h-start">Start safely</h2><p>Lessons 1 to 3. What AI gets wrong, what never to paste, and how to ask well.</p></div>
+<div class="grid"><article class="lesson" id="lesson-1" style="--c:#1F2A44;--t:#FFFFFF">
+<a class="thumb" data-video="1"><img src="img/l01.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 1: Sneha at her laptop with the leave policy open beside the AI&#x27;s answer"><span class="dur">5:06</span></a>
+<h3>Why AI Makes Things Up, and How HR Can Catch It</h3><p>ChatGPT said all 18 leave days carry forward. The policy said 15. Learn why AI makes things up, and the habit that catches it.</p>
+<div class="acts"><a class="watch" data-video="1">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-1">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-2" style="--c:#E5533D;--t:#FFFFFF">
+<a class="thumb" data-video="2"><img src="img/l02.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 2: A spreadsheet with employee IDs instead of names"><span class="dur">4:54</span></a>
+<h3>What HR Should Never Paste Into ChatGPT</h3><p>What never to paste into an AI tool, and how to remove names from a spreadsheet in two minutes.</p>
+<div class="acts"><a class="watch" data-video="2">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-2">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-3" style="--c:#F4A024;--t:#1F2A44">
+<a class="thumb" data-video="3"><img src="img/l03.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 3: The four-part prompt for a warning letter"><span class="dur">3:53</span></a>
+<h3>Write AI Prompts That Actually Work for HR</h3><p>Role, context, task and format: the four parts that turn a vague prompt into a useful answer.</p>
+<div class="acts"><a class="watch" data-video="3">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-3">Prompts for this lesson</a></div>
+</article></div></section>
+<section class="group" id="everyday" aria-labelledby="h-everyday"><div class="ghead"><h2 id="h-everyday">Everyday HR work</h2><p>Lessons 4 to 9. Policies, letters, hiring, onboarding, reviews and a helpdesk bot.</p></div>
+<div class="grid"><article class="lesson" id="lesson-4" style="--c:#16A394;--t:#FFFFFF">
+<a class="thumb" data-video="4"><img src="img/l04.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 4: The policy-to-WhatsApp prompt from the prompts website"><span class="dur">4:01</span></a>
+<h3>Rewrite HR Policies and Letters With AI, in Your Style</h3><p>Turn a dense policy into a WhatsApp message in English, Hindi and Konkani, and write letters in your company&#x27;s style.</p>
+<div class="acts"><a class="watch" data-video="4">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-4">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-5" style="--c:#3D8BD9;--t:#FFFFFF">
+<a class="thumb" data-video="5"><img src="img/l05.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 5: A walk-in interview poster made with AI"><span class="dur">3:55</span></a>
+<h3>A Full Hiring Pack in Three Minutes With AI</h3><p>A job description, interview questions and a walk-in poster, checked for words that put good people off.</p>
+<div class="acts"><a class="watch" data-video="5">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-5">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-6" style="--c:#7B5CD6;--t:#FFFFFF">
+<a class="thumb" data-video="6"><img src="img/l06.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 6: The swap test: the same CV scored 4 and 3"><span class="dur">4:07</span></a>
+<h3>Screen CVs With AI, Fairly: The Swap Test</h3><p>Your criteria, AI&#x27;s evidence, a person decides. Plus a simple test that shows hidden bias.</p>
+<div class="acts"><a class="watch" data-video="6">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-6">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-7" style="--c:#2FA866;--t:#1F2A44">
+<a class="thumb" data-video="7"><img src="img/l07.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 7: An onboarding video playing on a phone"><span class="dur">4:28</span></a>
+<h3>Turn a Policy Into an Onboarding Video With AI</h3><p>Turn a policy into a short video with NotebookLM, and make an onboarding video with Claude.</p>
+<div class="acts"><a class="watch" data-video="7">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-7">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-8" style="--c:#D9822B;--t:#1F2A44">
+<a class="thumb" data-video="8"><img src="img/l08.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 8: Feedback on a practice conversation"><span class="dur">4:01</span></a>
+<h3>Fair Performance Reviews and Tough Conversations With AI</h3><p>Use AI for reviews without losing trust, and practise a hard conversation out loud in voice chat.</p>
+<div class="acts"><a class="watch" data-video="8">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-8">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-9" style="--c:#16A394;--t:#FFFFFF">
+<a class="thumb" data-video="9"><img src="img/l09.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 9: Kunal retesting the HR helpdesk bot"><span class="dur">4:06</span></a>
+<h3>Build an HR Policy Chatbot That Doesn&#x27;t Make Things Up</h3><p>Build a policy chatbot with NotebookLM or a Claude Project, and test it with trap questions.</p>
+<div class="acts"><a class="watch" data-video="9">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-9">Prompts for this lesson</a></div>
+</article></div></section>
+<section class="group" id="data" aria-labelledby="h-data"><div class="ghead"><h2 id="h-data">Data, decisions and compliance</h2><p>Lessons 10 to 12. Attrition, dashboards, board reports, Labour Codes and payroll.</p></div>
+<div class="grid"><article class="lesson" id="lesson-10" style="--c:#3D8BD9;--t:#FFFFFF">
+<a class="thumb" data-video="10"><img src="img/l10.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 10: An attrition analysis made by Claude"><span class="dur">4:21</span></a>
+<h3>Why Are People Leaving? Ask Your HR Data With AI</h3><p>Ask your HR data why people leave, in plain English and with no formulas, then check one number by hand.</p>
+<div class="acts"><a class="watch" data-video="10">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-10">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-11" style="--c:#F4A024;--t:#1F2A44">
+<a class="thumb" data-video="11"><img src="img/l11.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 11: An HR dashboard built by Claude"><span class="dur">4:27</span></a>
+<h3>HR Dashboards and Board Reports in Minutes With AI</h3><p>A dashboard, a monthly report and a six-slide board update that ends in three decisions.</p>
+<div class="acts"><a class="watch" data-video="11">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-11">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-12" style="--c:#1F2A44;--t:#FFFFFF">
+<a class="thumb" data-video="12"><img src="img/l12.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 12: A step-by-step payroll calculation under the 50% wage rule"><span class="dur">4:10</span></a>
+<h3>Labour Codes, Wages and PF: Check Them With AI</h3><p>Use web search for Labour Codes and payroll questions, then check the official source yourself.</p>
+<div class="acts"><a class="watch" data-video="12">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-12">Prompts for this lesson</a></div>
+</article></div></section>
+<section class="group" id="responsible" aria-labelledby="h-responsible"><div class="ghead"><h2 id="h-responsible">Using AI responsibly</h2><p>Lessons 13 to 15. Fairness, AI agents, and bringing your team along.</p></div>
+<div class="grid"><article class="lesson" id="lesson-13" style="--c:#7B5CD6;--t:#FFFFFF">
+<a class="thumb" data-video="13"><img src="img/l13.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 13: The three tests: fair, open, right purpose"><span class="dur">4:21</span></a>
+<h3>Is Your HR AI Fair? Three Tests Before You Use It</h3><p>Three tests before AI makes any decision about people: fair, open, and for the right purpose.</p>
+<div class="acts"><a class="watch" data-video="13">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-13">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-14" style="--c:#E5533D;--t:#FFFFFF">
+<a class="thumb" data-video="14"><img src="img/l14.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 14: Three questions to ask before an agent acts"><span class="dur">4:00</span></a>
+<h3>AI Agents in HR Software: How to Stay in Control</h3><p>What AI agents can do in HR software, and three questions that keep you in control.</p>
+<div class="acts"><a class="watch" data-video="14">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-14">Prompts for this lesson</a></div>
+</article><article class="lesson" id="lesson-15" style="--c:#2FA866;--t:#1F2A44">
+<a class="thumb" data-video="15"><img src="img/l15.jpg" width="640" height="360" loading="lazy" alt="Still from Lesson 15: A POSH quiz built with Claude"><span class="dur">4:04</span></a>
+<h3>Help Your Team Learn AI Without Fearing for Their Jobs</h3><p>Talk about tasks, not jobs, and help your team learn AI with champions and show-and-tells.</p>
+<div class="acts"><a class="watch" data-video="15">Watch on YouTube</a><a class="pr" href="https://ameyheg.github.io/AIforHRSPrompts/#lesson-15">Prompts for this lesson</a></div>
+</article></div></section>
+</div></div>
+
+<section class="cast" id="cast"><div class="wrap">
+  <h2>Who you'll meet</h2>
+  <p class="sub">CureAll Pharma and its people are made up, but their problems will sound familiar.</p>
+  <ul class="people"><li><img src="img/sneha.jpg" width="240" height="240" alt="Cartoon portrait of Sneha Kamat"><b>Sneha Kamat</b><span>HR Business Partner, 31. Learns AI one Friday at a time.</span></li><li><img src="img/ravi.jpg" width="240" height="240" alt="Cartoon portrait of Ravi Shenoy"><b>Ravi Shenoy</b><span>Head of HR. Wants an AI-ready team by April.</span></li><li><img src="img/kunal.jpg" width="240" height="240" alt="Cartoon portrait of Kunal Desai"><b>Kunal Desai</b><span>Recruiter, 27. Quick, keen, and sometimes too fast.</span></li><li><img src="img/anjali.jpg" width="240" height="240" alt="Cartoon portrait of Anjali Fernandes"><b>Anjali Fernandes</b><span>Learning and development. Runs induction.</span></li><li><img src="img/ramesh.jpg" width="240" height="240" alt="Cartoon portrait of Ramesh Gawde"><b>Ramesh Gawde</b><span>Senior operator. 18 years on the shop floor.</span></li><li><img src="img/amey.jpg" width="240" height="240" alt="Cartoon portrait of Amey"><b>Amey</b><span>Your mentor. Visits Sneha&#x27;s desk every Friday.</span></li></ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div><h2>Every prompt is free to copy</h2><p>The prompts website has the prompts, exercises and practice files from every lesson. Each lesson card above links straight to its own prompts.</p></div>
+  <a class="btn" href="https://ameyheg.github.io/AIforHRSPrompts/">Open the prompts website</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Created by Amey Hegde, Corporate Trainer and AI Productivity Facilitator, Goa. <a href="https://ameyhegde.in">ameyhegde.in</a></p>
+  <p>CureAll Pharma and its people are fictional. This isn't legal advice. The characters are animated, and the voices are made with AI.</p>
+</div></footer>
+
+<script>
+{
+  /* ===== EDIT HERE: paste each YouTube link between the quotes, in lesson order.
+     Leave "" for a video that isn't public yet; its button says "Video coming soon". ===== */
+  const PLAYLIST = "https://www.youtube.com/playlist?list=PLJA7ZSfw-JjE";
+  const VIDEOS = [
+    "https://youtu.be/16682cJfS8Q", "https://youtu.be/JrWp1zdp0tM", "https://youtu.be/k7Ef4Rt6azE", "https://youtu.be/NluSENP79Ow", "https://youtu.be/Z7tl8Si6fzI",   // Lessons 1 to 5
+    "https://youtu.be/AV1t5cpUgXc", "https://youtu.be/YATCxK2IkuI", "https://youtu.be/voCFWQYY06Y", "https://youtu.be/I-UClRY39jM", "https://youtu.be/_iRKhTIMwCs",   // Lessons 6 to 10
+    "https://youtu.be/cQl1nRgnGFE", "https://youtu.be/CNXd_JTW4zI", "https://youtu.be/cNasM_VbfYI", "https://youtu.be/CcFnpxUUtzk", "https://youtu.be/Fze_qIb7caM"    // Lessons 11 to 15
+  ];
+  /* ===== End of the part to edit ===== */
+
+  const ext = (a, url) => { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
+  for (const a of document.querySelectorAll("[data-video]")) {
+    const url = VIDEOS[Number(a.dataset.video) - 1];
+    if (url) { ext(a, url); continue; }
+    if (a.classList.contains("watch") || a.classList.contains("btn")) {
+      a.textContent = "Video coming soon"; a.classList.add("off"); a.setAttribute("aria-disabled", "true");
+    }
+  }
+  for (const a of document.querySelectorAll("[data-playlist]")) {
+    if (PLAYLIST) ext(a, PLAYLIST);
+    else { a.textContent = "Playlist coming soon"; a.classList.add("off"); a.setAttribute("aria-disabled", "true"); }
+  }
+
+  /* Lessons play in the big picture at the top. The preview inside Claude can't show videos from other sites, so there the links open YouTube. */
+  const host = location.hostname;
+  const EMBED = location.protocol === "file:" || (host !== "" && !/claude|anthropic/i.test(host));
+  const stage = document.getElementById("stage"), now = document.getElementById("now"), startCard = document.getElementById("start-card");
+  const $ = id => document.getElementById(id);
+  const ytId = url => { try { const u = new URL(url); return u.hostname.includes("youtu.be") ? u.pathname.slice(1) : u.searchParams.get("v"); } catch (e) { return ""; } };
+  const setHash = h => { try { history.replaceState(null, "", h); } catch (e) {} };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, frame = null;
+  const play = (n, auto) => {
+    cur = n;
+    const url = VIDEOS[n - 1];
+    const box = document.createElement("div"); box.className = "player live";
+    frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytId(url)) + "?rel=0&playsinline=1" + (auto ? "&autoplay=1" : "");
+    frame.title = "Lesson " + n + " video";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    box.appendChild(frame);
+    stage.replaceChildren(box);
+    startCard.hidden = true; now.hidden = false;
+    $("now-of").textContent = "Now playing: Lesson " + n + " of " + VIDEOS.length;
+    $("now-title").textContent = document.querySelector("#lesson-" + n + " h3").textContent;
+    $("now-prompts").href = "https://ameyheg.github.io/AIforHRSPrompts/#lesson-" + n;
+    $("now-yt").href = url;
+    $("now-prev").disabled = n === 1 || !VIDEOS[n - 2];
+    $("now-next").disabled = n === VIDEOS.length || !VIDEOS[n];
+    $("now-next").textContent = n === VIDEOS.length ? "Last lesson" : "Next lesson";
+    for (const c of document.querySelectorAll(".lesson.playing")) c.classList.remove("playing");
+    $("lesson-" + n).classList.add("playing");
+    setHash("#watch-" + n);
+  };
+  const go = (n, auto) => { play(n, auto); stage.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"}); };
+  $("now-prev").addEventListener("click", () => play(cur - 1, true));
+  $("now-next").addEventListener("click", () => play(cur + 1, true));
+  const fsOk = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if (!fsOk) $("now-fs").hidden = true;
+  $("now-fs").addEventListener("click", () => {
+    if (!frame) return;
+    const req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (req) { try { const p = req.call(frame); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  });
+  document.addEventListener("securitypolicyviolation", e => {
+    if (!cur || !/youtube/.test(e.blockedURI || "")) return;
+    stage.innerHTML = '<div class="player live"><div class="msg"><p>This preview can\'t play videos here. <a target="_blank" rel="noopener">Watch it on YouTube</a></p></div></div>';
+    stage.querySelector("a").href = VIDEOS[cur - 1];
+  });
+  if (EMBED) {
+    for (const a of document.querySelectorAll("[data-video]")) {
+      const n = Number(a.dataset.video);
+      if (!VIDEOS[n - 1]) continue;
+      if (a.classList.contains("watch")) a.textContent = "Watch the lesson";
+      a.removeAttribute("target");
+      a.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault(); go(n, true);
+      });
+    }
+    const m = /^#watch-(\d+)$/.exec(location.hash);
+    if (m && VIDEOS[Number(m[1]) - 1]) play(Number(m[1]), false);
+  }
+}
+</script>
+</body>
+</html>
